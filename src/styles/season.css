@@ -1,0 +1,65 @@
+@font-face{font-family:Inter;src:url('/assets/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+.season,.leaders{font:400 1rem/1.6 Inter,system-ui,sans-serif;color:#002424;padding:clamp(56px,7vw,108px) 5%}
+.season-page{padding-top:calc(var(--nav-h) + 60px)}
+.season-inner{max-width:1190px;margin:auto}
+.season-inner :is(h1,h2,h3,button){font-family:inherit}
+.season-label,.moment-date{display:flex;align-items:center;gap:12px;font-size:.74rem;letter-spacing:.12em;font-weight:650;text-transform:uppercase}
+.season-label:before{content:'';background:#97de76;width:10px;height:10px;border-radius:50%}
+.season-inner>:is(h1,h2){font-size:clamp(2.45rem,5.3vw,5rem);font-weight:650;letter-spacing:-.06em;line-height:1.05;margin:20px 0 38px;color:inherit}
+.season-inner em{font-family:inherit;font-style:normal;color:#367456}
+.moment{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:4%;position:relative;margin-left:22px;border-left:1px solid #bdd3c4;padding:18px 0 32px 4%;scroll-margin-top:90px}
+.moment:not(.consulate):before{content:'';position:absolute;left:-7px;top:50%;width:13px;height:13px;background:#97de76;border-radius:50%;box-shadow:0 0 0 5px var(--ivory)}
+.moment-body{padding:14px 0}
+.moment h3,.leader-grid h3{font-size:clamp(1.55rem,2.6vw,2.6rem);line-height:1.12;letter-spacing:-.04em;margin:16px 0;color:inherit}
+.moment-body p{max-width:52ch;color:#40594f}
+.moment-date{flex-wrap:wrap;gap:10px;letter-spacing:.06em}
+.moment-date span,.moment-cover span{font-size:.8rem;letter-spacing:0;text-transform:none;border-radius:99px;background:#e0eedf;padding:4px 14px}
+.moment-cover{position:relative;overflow:hidden;width:100%;border-radius:18px;background:#001911;aspect-ratio:1.7}
+.moment-cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.moment-cover:hover img{transform:scale(1.035)}
+.moment-cover span{position:absolute;bottom:14px;left:14px;background:#fff;color:#002424;padding:9px 15px;font-weight:650}
+.halloween .moment-cover{background:radial-gradient(#5d161b,#100809)}
+.halloween img{object-fit:contain}
+.back-to-school .moment-cover img{object-position:50% 47%}
+.consulate,.leaders{background:linear-gradient(115deg,#0a3d38,#002424 55%,#001911);color:white}
+.consulate{border:none;margin:0 0 32px;padding:clamp(20px,3vw,42px);border-radius:26px;grid-template-columns:49% 1fr;gap:28px 4%}
+.consulate .moment-cover{aspect-ratio:auto;height:100%;min-height:390px}
+.consulate .moment-cover img{position:absolute;inset:0}
+.consulate .moment-date span,.leaders em,.consulate h3{color:#97de76}
+.consulate .moment-date span{background:#ffffff14}
+.consulate p,.leaders p{color:#e1eee7}
+.consulate small{display:block;color:#c1ebac;margin-top:10px;line-height:1.45}
+.speech-note{grid-column:1/-1;display:grid;grid-template-columns:32% 1fr;gap:24px;border-top:1px solid #ffffff36;padding-top:24px}
+.speech-note strong{font-size:1.35rem}
+.film{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:.93rem;font-weight:650;color:inherit;text-align:left}
+.film img{width:62px;height:72px;object-fit:cover;border-radius:10px}
+.film span{background:#97de76;color:#002424;border-radius:50%;padding:9px 11px 9px 13px;font-size:12px;margin-left:-30px}
+.moment dialog{border:none;background:#001911f5;color:white;margin:auto;width:100%;max-width:none;height:100dvh;max-height:none;padding:60px 3vw 72px}
+.moment dialog[open]{display:grid;place-items:center}
+body:has(.moment dialog[open]){overflow:hidden}
+.moment dialog :is(img,video){max-height:calc(100dvh - 136px);max-width:94vw;width:auto;height:auto;object-fit:contain}
+.gallery-controls,.exit-gallery{position:absolute;display:flex;align-items:center;gap:22px;bottom:12px}
+.exit-gallery,.gallery-controls button{display:grid;place-items:center;border-radius:50%;height:44px;width:44px;font-size:24px;color:#002424;background:#c1ebac}
+.exit-gallery{top:10px;right:14px}
+.season-link,.leaders a{display:inline-block;padding:13px 23px;border-radius:40px;font-weight:650;background:#97de76;color:#002424;margin:12px 12px 0 0}
+.season-link:hover,.leaders a:hover{background:#c1ebac;color:#002424}
+.leaders h2{margin-bottom:20px}
+.leaders .season-inner>p{font-size:clamp(1.06rem,1.55vw,1.36rem);max-width:64ch}
+.leader-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:34px 0 20px}
+.leader-grid article{padding:clamp(22px,3vw,40px);background:#ffffff0d;border:1px solid #ffffff30;border-radius:22px}
+.leader-grid svg{width:50px;height:50px;background:#97de76;padding:12px;border-radius:50%;stroke:#002424;stroke-width:1.6;fill:none}
+@media(max-width:960px){
+ .consulate{grid-template-columns:42% 1fr}
+ .moment-body{font-size:.95rem}
+ .moment-date{font-size:.68rem}
+}
+@media(max-width:740px){
+ .moment,.leader-grid,.speech-note{grid-template-columns:1fr;gap:14px}
+ .moment:not(.consulate){padding:0 0 28px 18px;margin-left:5px}
+ .moment:not(.consulate):before{top:24px}
+ .consulate .moment-cover{min-height:0;aspect-ratio:1.15}
+ .moment-body{padding:4px 0}
+ .leaders a{font-size:.9rem}
+ .season-inner>:is(h1,h2){font-size:clamp(2rem,9.5vw,3.2rem)}
+}
+@media(prefers-reduced-motion:reduce){.moment-cover img{transition:none}}

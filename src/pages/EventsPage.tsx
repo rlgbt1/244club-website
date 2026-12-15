@@ -1,3 +1,5 @@
+import { ClubEvents } from '../components/ClubEvents'
+import { useLang } from '../context/LanguageContext'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from '../i18n'
@@ -16,6 +18,7 @@ const CARD_IMAGES: (string | string[])[] = [
 ]
 
 export default function EventsPage() {
+  const pt = useLang().lang === 'pt'
   const t = useT()
   const e = t.events
   const [lightboxSrc, setLightboxSrc] = useState('')
@@ -35,15 +38,9 @@ export default function EventsPage() {
 
   return (
     <>
-      <div className="page-hero reveal">
-        <span className="label">{e.label}</span>
-        <h1>{e.h1Lines[0]}<br />{e.h1Lines[1]}</h1>
-        <p>{e.intro}</p>
-      </div>
-
-      <div className="events-page">
-        <h2 className="sr-only">Event history</h2>
-
+      <ClubEvents />
+      <div className="events-page" id="archive" style={{scrollMarginTop:100}}>
+        <h2 style={{marginBottom:32}}>{pt ? 'Mais encontros do clube' : 'More club gatherings'}</h2>
         <article className="ecard ecard-flagship reveal" style={{ marginBottom: '1rem' }}>
           <div className="ecard-flagship-img">
             <img src={asset('/assets/images/mckinsey1.jpg')} alt="McKinsey × 244 Club" loading="lazy" />
@@ -58,7 +55,7 @@ export default function EventsPage() {
         </article>
 
         <div className="events-full-grid">
-          {e.cards.map((card, i) => (
+          {e.cards.map((card, i) => (i === 1 || i === 2) && (
             <article key={i} className="ecard reveal">
               {Array.isArray(CARD_IMAGES[i]) ? (
                 <div className="ecard-gallery">

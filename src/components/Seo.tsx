@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 
 import { useLang } from '../context/LanguageContext'
 import * as willva from '../content/willva'
+import * as iceldro from '../content/iceldro'
 import * as ayden from '../content/ayden'
 
 declare global {
@@ -33,12 +34,13 @@ export default function Seo() {
   const { lang } = useLang()
 
   useEffect(() => {
+    const isIceldro = pathname === iceldro.articlePath
     const isAyden = pathname === ayden.articlePath
-    const { article, author, publishedDate } = isAyden ? ayden : willva
-    const isArticle = isAyden || pathname === willva.articlePath
+    const { article, author, publishedDate } = isIceldro ? iceldro : isAyden ? ayden : willva
+    const isArticle = isIceldro || isAyden || pathname === willva.articlePath
     const story = article[lang]
     const page = isArticle ? { title: `${story.title} | Minds in Action — 244 Club`, description: story.subtitle } : pages[pathname] ?? pages['/']
-    const image = isArticle ? `${SITE_URL}/assets/social/${isAyden ? 'ayden' : 'willva'}-article-${lang}-v2.jpg` : DEFAULT_IMAGE
+    const image = isArticle ? `${SITE_URL}/assets/social/${isIceldro ? 'iceldro' : isAyden ? 'ayden' : 'willva'}-article-${lang}-v2.jpg` : DEFAULT_IMAGE
     const url = `${SITE_URL}${pathname === '/' ? '/' : pathname + '/'}`
     document.title = page.title
 

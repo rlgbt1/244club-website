@@ -3,14 +3,16 @@ import { Link, useLocation } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import { useLang } from '../context/LanguageContext'
 import * as willva from '../content/willva'
+import * as iceldro from '../content/iceldro'
 import * as ayden from '../content/ayden'
 import { asset } from '../utils/asset'
 
 export default function ArticlePage() {
   const { lang, setLang } = useLang()
   const { pathname } = useLocation()
+  const isIceldro = pathname.replace(/\/$/, '') === iceldro.articlePath
   const isAyden = pathname.replace(/\/$/, '') === ayden.articlePath
-  const { article, author, portrait, readingMinutes, publishedDate, publicationLabel } = isAyden ? ayden : willva
+  const { article, author, portrait, readingMinutes, publishedDate, publicationLabel } = isIceldro ? iceldro : isAyden ? ayden : willva
   const story = article[lang]
   const pt = lang === 'pt'
   const [shareState, setShareState] = useState<'idle' | 'copied' | 'manual'>('idle')
@@ -35,7 +37,7 @@ export default function ArticlePage() {
         <Link className="mia-back" to="/minds-in-action">← Minds in Action</Link>
         <div className="mia-language" role="group" aria-label={pt ? 'Idioma do artigo' : 'Article language'}>
           <button lang="en" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN <span>Original</span></button>
-          <button lang="pt" aria-pressed={lang === 'pt'} onClick={() => setLang('pt')}>PT <span>Tradução</span></button>
+          <button lang="pt" aria-pressed={lang === 'pt'} onClick={() => setLang('pt')}>PT <span>{isIceldro ? 'Original' : 'Tradução'}</span></button>
         </div>
       </div>
 
@@ -52,12 +54,12 @@ export default function ArticlePage() {
             <span>{story.category}</span><span aria-hidden="true">·</span>
             <time dateTime={publishedDate}>{publicationLabel(lang)}</time><span aria-hidden="true">·</span>
             <span>{readingMinutes(lang)} {pt ? 'min de leitura' : 'min read'}</span>
-            <span aria-hidden="true">·</span><span>{pt ? 'Artigo' : 'Article'} {isAyden ? '02' : '01'}</span>
+            <span aria-hidden="true">·</span><span>{pt ? 'Artigo' : 'Article'} {isIceldro ? '03' : isAyden ? '02' : '01'}</span>
           </div>
           <h1>{story.title}</h1>
           <p className="mia-story-subtitle">{story.subtitle}</p>
           <div className="mia-story-toolbar">
-            <p>{isAyden ? <><span>{pt ? 'Publicado originalmente no ' : 'Originally published on '}</span><a href={ayden.sourceUrl} target="_blank" rel="noopener noreferrer">Substack</a>{pt && '. Traduzido do original em inglês.'}</> : (pt ? 'Traduzido do original em inglês.' : 'An original contribution to Minds in Action.')}</p>
+            <p>{isIceldro ? story.bio : isAyden ? <><span>{pt ? 'Publicado originalmente no ' : 'Originally published on '}</span><a href={ayden.sourceUrl} target="_blank" rel="noopener noreferrer">Substack</a>{pt && '. Traduzido do original em inglês.'}</> : (pt ? 'Traduzido do original em inglês.' : 'An original contribution to Minds in Action.')}</p>
             <button onClick={share} className="mia-share">
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" /></svg>
               {pt ? 'Partilhar' : 'Share'}
@@ -80,7 +82,7 @@ export default function ArticlePage() {
             {story.sections.map(section => (
               <section id={section.id} key={section.id} aria-labelledby={`${section.id}-heading`}>
                 <h2 id={`${section.id}-heading`}>{section.title}</h2>
-                {section.paragraphs.map((paragraph, index) => isAyden ? <ReactMarkdown key={index}>{paragraph}</ReactMarkdown> : <p key={index}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph, index) => isIceldro && paragraph.includes('\n') ? <pre style={{overflowX:'auto'}} key={index}><code>{paragraph}</code></pre> : isAyden ? <ReactMarkdown key={index}>{paragraph}</ReactMarkdown> : <p key={index}>{paragraph}</p>)}
               </section>
             ))}
             <footer className="mia-story-end">

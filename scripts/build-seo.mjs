@@ -11,7 +11,8 @@ async function loadContent(path) {
 const { pages } = await loadContent('../src/content/seo.ts')
 const willva = await loadContent('../src/content/willva.ts')
 const ayden = await loadContent('../src/content/ayden.ts')
-const articles = [willva, ayden]
+const iceldro = await loadContent('../src/content/iceldro.ts')
+const articles = [willva, ayden, iceldro]
 const site = 'https://244club.com'
 const dist = resolve('dist')
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')
@@ -23,7 +24,7 @@ for (const [path, page] of Object.entries(routes)) {
   const isArticle = Boolean(selected)
   const { article, author, publishedDate } = selected || willva
   const url = site + (path === '/' ? '/' : `${path}/`)
-  const image = `${site}/assets/social/${isArticle ? `${selected === ayden ? 'ayden' : 'willva'}-article-en-v2` : '244-club-preview'}.jpg`
+  const image = `${site}/assets/social/${isArticle ? `${selected === iceldro ? 'iceldro' : selected === ayden ? 'ayden' : 'willva'}-article-en-v2` : '244-club-preview'}.jpg`
   const alt = isArticle ? `${article.en.title} — ${author}` : '244 Club, Angolan community in the UK'
   let html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(page.title)}</title>`)
     .replace(/\s*<meta\b[^>]*(?:name="(?:description|robots|twitter:[^"]+)"|property="(?:og:[^"]+|article:[^"]+)")[^>]*>/g, '')
@@ -60,3 +61,13 @@ for (const [path, page] of Object.entries(routes)) {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(routes).map(path => `<url><loc>${site}${path === '/' ? '/' : path + '/'}</loc></url>`).join('')}</urlset>\n`
 await writeFile(resolve(dist, 'sitemap.xml'), sitemap)
 console.log(`SEO: emitted ${Object.keys(routes).length} crawlable pages and sitemap.`)
+
+
+// Preserve shared legacy career links after the move to the standalone site.
+for (const [oldPath,newPath] of [['tracker','/'],['tracker/opportunities','/tracker']]) {
+ const target='https://careers.244club.com'+newPath
+ const mapping={'#opportunities':'/tracker','#career-path':'/programmes','#process':'/process','#preparation':'/resources','#cv-guide':'/cv-101','#discovery-platforms':'/tracker#discovery-platforms','#tracker-faq':'/resources#tracker-faq'}
+ const script=`const sections=${JSON.stringify(mapping)};const path=${JSON.stringify(newPath)}==='/'?(location.hash.startsWith('#stage-')?'/process'+location.hash:sections[location.hash]||'/'):${JSON.stringify(newPath)};const url=new URL(path,'https://careers.244club.com');const params=new URLSearchParams(location.search);for(const key of ['area','lang'])if(params.has(key))url.searchParams.set(key,params.get(key));location.replace(url.href);`
+ const folder=resolve(dist,oldPath);await mkdir(folder,{recursive:true})
+ await writeFile(resolve(folder,'index.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>244 Careers has moved</title><link rel="canonical" href="${target}"><script>${script}</script></head><body><h1>244 Careers</h1><p>Our careers guide has a new home.</p><a href="${target}">Open 244 Careers</a></body></html>`)
+}

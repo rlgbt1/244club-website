@@ -1402,6 +1402,7 @@ h1 em, h2 em {
 .mia-pill:not(.active):hover { border-color: var(--sand); color: var(--ink); }
 
 /* ── "The First" label ───────────────────────────────────── */
+.mia-entry + .mia-entry { margin-top: clamp(24px, 4vw, 48px); }
 .mia-first-label {
   display: block;
   font-family: var(--font-body);

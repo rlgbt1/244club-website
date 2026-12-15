@@ -7,10 +7,10 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
 const escape = text => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-const dataImage = async path => `data:image/${path.endsWith('.png') ? 'png' : 'jpeg'};base64,${(await readFile(path)).toString('base64')}`
+const dataImage = async path => `data:image/${path.endsWith('.webp') ? 'webp' : path.endsWith('.png') ? 'png' : 'jpeg'};base64,${(await readFile(path)).toString('base64')}`
 const logo = await dataImage('public/assets/logo.png')
 try {
-  for (const name of ['ayden', 'willva']) {
+  for (const name of ['ayden', 'willva', 'iceldro'].filter(key => !process.argv[2] || key === process.argv[2])) {
     const source = await readFile(`src/content/${name}.ts`, 'utf8')
     const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } })
     const content = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)

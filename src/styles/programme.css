@@ -1,0 +1,29 @@
+.programme .leaders { padding-top: calc(var(--nav-h) + 32px); padding-bottom: clamp(48px, 6vw, 84px); }
+.programme .programme-back { margin: 0 0 42px; padding: 8px 0; color: #c1ebac; background: none; font-size: .9rem; }
+.programme .programme-back:hover { background: none; color: white; text-decoration: underline; }
+.programme .season-inner { max-width: 1060px; }
+.programme .leaders h1 { margin-bottom: 22px; }
+.programme-guide { padding-top: clamp(40px, 5vw, 72px); }
+.programme-guide .season-inner > h2 { font-size: clamp(2rem, 4vw, 3.6rem); margin: 0 0 20px; }
+.programme-guide p { max-width: 70ch; line-height: 1.75; color: #36514a; }
+.programme-guide .season-inner > p { font-size: clamp(1rem, 1.4vw, 1.2rem); }
+.programme-guide h3 { color: inherit; font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.2; letter-spacing: -.035em; }
+.programme-map { margin: 40px 0; padding: clamp(16px, 4vw, 48px); background: #fff; border: 1px solid #d7e3dc; border-radius: 24px; }
+.programme-map > h3 { text-align: center; font-size: 1.1rem; }
+.programme-map svg { width: 100%; height: 48px; display: block; margin-top: 12px; stroke: #cadad2; fill: none; stroke-width: 2; }
+.programme-map .chosen-path { stroke: #367456; }
+.programme-choices { display: grid; grid-template-columns: repeat(3, 1fr); }
+.programme-choices button { background: #f3f7f4; color: #0a3d38; border: 1px solid #d7e3dc; margin: 0 4%; padding: 12px 0; font-size: clamp(.8rem, 2vw, 1rem); font-weight: 650; border-radius: 30px; }
+.programme-choices button:hover { border-color: #367456; }
+.programme-choices button[aria-pressed=true] { background: #002424; color: #97de76; }
+#path-info,.programme-release { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 4vw, 58px); align-items: center; }
+#path-info { margin-top: 36px; }
+#path-info h3 { margin-bottom: 12px; }
+#path-info aside { background: #0a3d38; border-radius: 18px; padding: clamp(20px, 3vw, 32px); color: #c1ebac; }
+#path-info aside p { font: italic 1.45rem/1.4 var(--font-serif); color: white; margin-top: 14px; }
+.programme-release { grid-template-columns: 1fr 1.5fr; }
+@media(max-width:740px) {
+  #path-info,.programme-release { grid-template-columns: 1fr; gap: 18px; }
+  .programme-map { margin: 28px 0; padding-block: 26px; }
+  .programme-choices button { margin: 0 2%; }
+}

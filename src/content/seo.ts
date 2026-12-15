@@ -3,6 +3,10 @@ export const pages: Record<string, { title: string; description: string }> = {
     title: '244 Club | Angolan Community in the UK',
     description: '244 Club connects Angolan students and young professionals in the UK through community, culture, careers and events.',
   },
+  '/future-leaders': {
+    title: '244 Future Leaders 2027 | 244 Club',
+    description: 'Explore the planned internships in Angola and mentoring for the Angolan diaspora in the UK. Applications are not yet open.',
+  },
   '/about': {
     title: 'About — 244 Club | Angolan Community UK',
     description: 'Learn about 244 Club, the community for Angolan students and young professionals building their future in the United Kingdom.',
