@@ -67,7 +67,7 @@ export function ClubEvents({home=false}) {
   return <section className={'season' + (home ? '' : ' season-page')} id="events-preview">
     <div className="season-inner">
       <div className="season-label">{pt ? 'A comunidade em 2026' : 'Our community in 2026'}</div>
-      <Heading>{pt ? 'De Londres a ' : 'From London to '}<em>{pt ? 'Lisboa.' : 'Lisbon.'}</em></Heading>
+      <Heading>{pt ? 'De Londres ao ' : 'From London to the '}<em>{pt ? 'mundo.' : 'world.'}</em></Heading>
       {events.map(event => <Moment key={event.id} event={event}/>)}
       {home && <Link className="season-link" to="/events#archive">{pt ? 'Mais encontros do clube' : 'More club gatherings'} ↗</Link>}
     </div>
